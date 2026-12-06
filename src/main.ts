@@ -1,4 +1,3 @@
-import './style.css';
 import { elements, records, evaluate, type ElementId, type Variant } from './scenario';
 import { createScene } from './scene';
 

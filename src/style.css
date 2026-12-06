@@ -66,3 +66,23 @@ form select+label{margin-top:10px}
 .result ul{padding-left:19px;line-height:1.55}
 @media(max-width:840px){.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar section:last-child{grid-column:1/-1}}
 @media(max-width:540px){main{padding:22px 12px}.top{padding-inline:12px}.module{display:none}.intro{align-items:start;flex-direction:column}.sidebar{grid-template-columns:1fr}.panel-head{flex-wrap:wrap}h2 small{display:block;margin:4px 0 0}}
+.course-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.course-nav a{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:.83rem;font-weight:650}
+.course-nav a[aria-current=page]{background:#19383e;border-color:#61a9a6;color:var(--teal)}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.lesson-wide{grid-column:1/-1}
+.lesson-copy strong,.part-description strong{color:#e5edf7}
+.valve-explorer{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:20px;align-items:center}
+#valve-model{width:100%;background:#0d1927;border:1px solid var(--line);border-radius:8px}
+#valve-model [data-part]{fill:#405a70;stroke:#adc5d4;stroke-width:3}
+#valve-model [data-part=seat]{fill:none;stroke-width:7}
+#valve-model [data-part].selected{stroke:var(--gold)}
+.valve-flow{fill:none;stroke:#70e0d0;stroke-width:2;stroke-dasharray:5 4}
+.valve-bore{fill:#70e0d0;transform-origin:210px 160px}
+.closed .valve-bore{transform:rotate(90deg);fill:#243e4d}
+.closed .valve-flow{opacity:.2}
+.part-description{margin-top:12px}
+#valve-position{margin-top:6px}
+#valve-check select{max-width:350px}
+#valve-feedback:empty{display:none}
+@media(max-width:700px){.lesson-grid,.valve-explorer{grid-template-columns:1fr}}

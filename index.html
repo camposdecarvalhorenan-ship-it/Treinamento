@@ -9,7 +9,67 @@
 <body>
 <header class="top"><div class="brand"><span class="mark" aria-hidden="true">◈</span><div>Segurança de Processo<small>Treinamento offshore</small></div></div><span class="module">TRILHA DE PRODUÇÃO</span></header>
 <main>
-  <section class="intro"><div><p class="eyebrow">CASO 01 · FPSO DIDÁTICO</p><h1>Trabalho a quente</h1><p>Localize a intervenção, confira as barreiras e fundamente sua decisão sobre a PT.</p></div><button id="reset" class="secondary" type="button">↻ Reiniciar caso</button></section>
+  <nav class="course-nav" aria-label="Trilha de aprendizagem">
+    <a href="#valvulas" data-view="valvulas">Módulo 01 · Válvulas</a>
+    <a href="#estudos-de-caso" data-view="estudos-de-caso">Estudos de caso finais</a>
+  </nav>
+  <section id="valvulas" aria-labelledby="valves-title">
+    <header class="intro"><div><p class="eyebrow">MÓDULO 01 · FUNDAMENTOS</p><h1 id="valves-title" tabindex="-1">Válvulas de processo</h1><p>Identifique o que uma válvula faz, como ela funciona e quais componentes participam da vedação.</p></div></header>
+    <div class="lesson-grid">
+      <section class="panel">
+        <div class="panel-head"><h2>Funções no processo</h2></div>
+        <div class="body lesson-copy">
+          <p>Uma válvula altera a passagem do fluido por meio de um elemento móvel. Na planta, pode bloquear uma linha, regular uma variável do processo, limitar o retorno de fluido ou proteger um equipamento contra sobrepressão.</p>
+          <p><strong>Função e construção são informações diferentes.</strong> SDV é uma designação de função de bloqueio de emergência. Esfera é um tipo construtivo que pode ser usado nessa função. Confira a função da tag no P&amp;ID e nos documentos do sistema.</p>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Tipos e aplicações típicas</h2></div>
+        <div class="body">
+          <details><summary>Esfera</summary><p>Uma esfera perfurada gira para alinhar ou desalinhar a passagem. É comum em serviços de bloqueio. Existem projetos específicos para controle.</p></details>
+          <details><summary>Gaveta</summary><p>A gaveta se desloca transversalmente à passagem. É usada principalmente para abertura e fechamento completos.</p></details>
+          <details><summary>Globo</summary><p>O movimento do obturador em relação à sede modifica a área de passagem. É uma construção comum para regulagem de vazão.</p></details>
+          <details><summary>Borboleta</summary><p>Um disco gira dentro do corpo. Conforme o projeto, é usada para bloqueio ou regulagem.</p></details>
+          <details><summary>Retenção</summary><p>O mecanismo abre com o escoamento no sentido previsto e tende a fechar quando o fluxo se inverte. A construção pode usar disco, portinhola ou outros mecanismos.</p></details>
+          <details><summary>Segurança e alívio</summary><p>Abre sob condições de pressão definidas para descarregar fluido e proteger o sistema contra sobrepressão. A descarga segue para o destino previsto no projeto.</p></details>
+        </div>
+      </section>
+      <section class="panel lesson-wide">
+        <div class="panel-head"><h2>Explore uma válvula de esfera</h2></div>
+        <div class="body valve-explorer">
+          <svg id="valve-model" viewBox="0 0 420 260" role="img" aria-label="Corte esquemático de uma válvula de esfera com atuador, haste, esfera, sedes, corpo e vedação da haste">
+            <path data-part="body" d="M35 125H115L143 98H277L305 125H385V195H305L277 222H143L115 195H35Z"/>
+            <path d="M36 152H385M36 168H385" class="valve-flow"/>
+            <path data-part="stem" d="M202 61H218V126H202Z"/>
+            <circle data-part="ball" cx="210" cy="160" r="43"/>
+            <rect class="valve-bore" x="170" y="151" width="80" height="18" rx="4"/>
+            <path data-part="seat" d="M170 133Q151 159 170 187M250 133Q269 159 250 187" fill="none"/>
+            <path data-part="seal" d="M188 94H202V105H188ZM218 94H232V105H218Z"/>
+            <rect data-part="actuator" x="160" y="30" width="100" height="32" rx="7"/>
+          </svg>
+          <div>
+            <div id="valve-parts" class="controls" aria-label="Componentes da válvula"></div>
+            <div id="part-description" class="part-description" aria-live="polite"></div>
+            <button id="rotate-valve" type="button" class="secondary">Fechar válvula</button>
+            <p id="valve-position" class="location" role="status">Posição ilustrada · aberta</p>
+          </div>
+        </div>
+      </section>
+      <section class="panel lesson-wide">
+        <div class="panel-head"><h2>Verifique o que aprendeu</h2></div>
+        <form id="valve-check" class="body">
+          <label for="valve-answer">Que componente faz contato com a esfera para vedar a passagem interna?</label>
+          <select id="valve-answer" required>
+            <option value="">Selecione</option><option value="stem">Haste</option><option value="seat">Sede</option><option value="actuator">Atuador</option>
+          </select>
+          <button type="submit" class="primary">Conferir resposta</button>
+          <p id="valve-feedback" class="part-description" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </section>
+  <section id="estudos-de-caso" aria-labelledby="case-title" hidden>
+  <section class="intro"><div><p class="eyebrow">CASO 01 · FPSO DIDÁTICO</p><h1 id="case-title" tabindex="-1">Trabalho a quente</h1><p>Localize a intervenção, confira as barreiras e fundamente sua decisão sobre a PT.</p></div><button id="reset" class="secondary" type="button">↻ Reiniciar caso</button></section>
   <div class="layout">
     <div class="views">
       <section class="panel"><div class="panel-head"><h2>Módulo de separação</h2><div class="controls"><button class="secondary" id="deck" type="button">Vista do convés</button><button class="secondary" id="overview" type="button">Vista geral</button></div></div>
@@ -33,7 +93,8 @@
       <section class="panel"><div class="panel-head"><h2>Decisão sobre a PT</h2></div><form class="body" id="decision"><label for="disposition">Disposição proposta</label><select id="disposition" name="disposition" required><option value="">Selecione</option><option value="advance">Recomendar avanço simulado</option><option value="hold">Registrar pendência</option><option value="escalate">Encaminhar à autoridade do caso</option></select><label for="condition">Condição observada</label><select id="condition" name="condition" required><option value="">Selecione</option><option value="same">A inibição afeta a detecção na zona da PT</option><option value="other">A inibição afeta outra zona</option></select><label for="citation">Evidência que sustenta a condição</label><select id="citation" name="citation" required><option value="">Selecione</option></select><button class="primary" type="submit">Registrar decisão</button><div id="feedback" role="status"></div></form></section>
     </aside>
   </div>
+  </section>
 </main>
-<script type="module" src="/src/main.ts"></script>
+<script type="module" src="/src/course.ts"></script>
 </body>
 </html>
