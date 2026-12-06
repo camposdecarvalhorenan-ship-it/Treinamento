@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1521">
+<title>Treinamento FPSO | Segurança de Processo</title>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">◈</span><div>Segurança de Processo<small>Treinamento offshore</small></div></div><span class="module">TRILHA DE PRODUÇÃO</span></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">CASO 01 · FPSO DIDÁTICO</p><h1>Trabalho a quente</h1><p>Localize a intervenção, confira as barreiras e fundamente sua decisão sobre a PT.</p></div><button id="reset" class="secondary" type="button">↻ Reiniciar caso</button></section>
+  <div class="layout">
+    <div class="views">
+      <section class="panel"><div class="panel-head"><h2>Módulo de separação</h2><div class="controls"><button class="secondary" id="deck" type="button">Vista do convés</button><button class="secondary" id="overview" type="button">Vista geral</button></div></div>
+      <div id="scene"><span class="scene-note">Simulação qualitativa para treinamento</span><span class="scene-help">Arraste para orbitar · Role para aproximar</span></div>
+      <div id="elements" class="elements" aria-label="Elementos do módulo"></div></section>
+      <section class="panel"><div class="panel-head"><h2>P&amp;ID <small>Diagrama de tubulação e instrumentação</small></h2><button class="secondary" id="trace" type="button" aria-pressed="false">Realçar fluxo</button></div>
+      <div class="search-area"><label for="search">Buscar tag</label><input id="search" type="search" placeholder="Ex. GD-301" autocomplete="off"><span id="search-status" role="status"></span></div>
+      <div class="diagram"><svg viewBox="0 0 620 228" aria-label="Entrada, válvula de bloqueio e separador">
+        <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#233649"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="context-stroke"/></marker></defs>
+        <rect width="620" height="228" fill="url(#grid)"/>
+        <path class="pipe" d="M68 133H215 M267 133H387 M497 133H553" marker-end="url(#arrow)"/>
+        <text x="68" y="116">Entrada</text><text x="515" y="158">Saída</text>
+        <g data-svg="sdv" role="button" tabindex="0" aria-label="Selecionar SDV-101"><rect class="hit" x="209" y="91" width="66" height="88"/><path d="M215 118L267 148V118L215 148Z M241 133V101H257"/><text x="241" y="174" text-anchor="middle">SDV-101</text></g>
+        <g data-svg="separator" role="button" tabindex="0" aria-label="Selecionar V-201"><rect class="hit" x="380" y="100" width="124" height="98"/><rect x="387" y="107" width="110" height="52" rx="26"/><path d="M405 161V171M479 161V171"/><text x="442" y="191" text-anchor="middle">V-201</text></g>
+        <g data-svg="detector" role="button" tabindex="0" aria-label="Selecionar GD-301"><rect class="hit" x="390" y="12" width="104" height="85"/><circle cx="442" cy="51" r="21"/><text x="442" y="55" text-anchor="middle">GD</text><text x="442" y="89" text-anchor="middle">GD-301</text></g>
+      </svg></div></section>
+    </div>
+    <aside class="sidebar">
+      <section class="panel" id="sheet" aria-live="polite"></section>
+      <section class="panel"><div class="panel-head"><h2>Evidências do caso</h2></div><div class="body" id="evidence"></div></section>
+      <section class="panel"><div class="panel-head"><h2>Decisão sobre a PT</h2></div><form class="body" id="decision"><label for="disposition">Disposição proposta</label><select id="disposition" name="disposition" required><option value="">Selecione</option><option value="advance">Recomendar avanço simulado</option><option value="hold">Registrar pendência</option><option value="escalate">Encaminhar à autoridade do caso</option></select><label for="condition">Condição observada</label><select id="condition" name="condition" required><option value="">Selecione</option><option value="same">A inibição afeta a detecção na zona da PT</option><option value="other">A inibição afeta outra zona</option></select><label for="citation">Evidência que sustenta a condição</label><select id="citation" name="citation" required><option value="">Selecione</option></select><button class="primary" type="submit">Registrar decisão</button><div id="feedback" role="status"></div></form></section>
+    </aside>
+  </div>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
