@@ -113,7 +113,11 @@ function showFeedback(result: ReturnType<typeof evaluate>) {
 form.addEventListener('submit', event => {
   event.preventDefault();
   const response = new FormData(form);
-  showFeedback(evaluate(variant, response));
+  const result = evaluate(variant, response);
+  showFeedback(result);
+  if (result.condition && result.disposition && result.evidence) {
+    form.dispatchEvent(new Event('case-completed', { bubbles: true }));
+  }
   select('detector');
 });
 get('reset').addEventListener('click', resetCase);

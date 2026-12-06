@@ -1,32 +1,75 @@
 import './style.css';
 
-const valves = document.querySelector<HTMLElement>('#valvulas')!;
-const cases = document.querySelector<HTMLElement>('#estudos-de-caso')!;
+const sections = {
+  inicio: document.querySelector<HTMLElement>('#inicio')!,
+  valvulas: document.querySelector<HTMLElement>('#valvulas')!,
+  'estudos-de-caso': document.querySelector<HTMLElement>('#estudos-de-caso')!,
+};
+const steps = ['valvulas', 'estudos-de-caso'] as const;
+const progressKey = 'safeprocess:trilha-producao:v1';
+const completed = new Set<string>();
 const navigation = document.querySelectorAll<HTMLAnchorElement>('.course-nav a');
 let caseLoaded = false;
 
+try {
+  const saved: unknown = JSON.parse(localStorage.getItem(progressKey) ?? '[]');
+  if (Array.isArray(saved)) {
+    for (const step of steps) {
+      if (saved.includes(step)) completed.add(step);
+    }
+  }
+} catch {
+  // The course still works when browser storage is unavailable.
+}
+
+function renderProgress() {
+  document.querySelector<HTMLProgressElement>('#progress-bar')!.value = completed.size;
+  document.querySelector('#progress-count')!.textContent = completed.size === 1
+    ? '1 de 2 etapas concluída'
+    : `${completed.size} de 2 etapas concluídas`;
+  for (const step of steps) {
+    document.querySelector(`[data-progress="${step}"]`)!.textContent = completed.has(step) ? 'Concluído' : 'A fazer';
+  }
+  const nextStep = steps.find(step => !completed.has(step));
+  const resume = document.querySelector<HTMLAnchorElement>('#continue-course')!;
+  resume.href = `#${nextStep ?? steps[0]}`;
+  resume.textContent = nextStep === undefined ? 'Rever treinamento' : completed.size ? 'Continuar treinamento' : 'Começar treinamento';
+}
+
+function completeStep(step: typeof steps[number]) {
+  completed.add(step);
+  try {
+    localStorage.setItem(progressKey, JSON.stringify([...completed]));
+  } catch {
+    // Keep progress for this session even when it cannot be saved.
+  }
+  renderProgress();
+}
+
+renderProgress();
+sections['estudos-de-caso'].addEventListener('case-completed', () => completeStep('estudos-de-caso'));
+
 async function showView(focusTitle: boolean) {
-  const showCase = location.hash === '#estudos-de-caso';
-  valves.hidden = showCase;
-  cases.hidden = !showCase;
-  const section = showCase ? cases : valves;
+  const route = location.hash.slice(1);
+  const section = route === 'valvulas' || route === 'estudos-de-caso' ? sections[route] : sections.inicio;
+  for (const view of Object.values(sections)) view.hidden = view !== section;
   for (const link of navigation) {
     if (link.dataset.view === section.id) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   if (focusTitle) section.querySelector('h1')?.focus();
-  if (showCase && !caseLoaded) {
+  if (section === sections['estudos-de-caso'] && !caseLoaded) {
     caseLoaded = true;
     try {
       await import('./main');
     } catch (error) {
       caseLoaded = false;
       console.error(error);
-      if (!cases.querySelector('[role="alert"]')) {
+      if (!section.querySelector('[role="alert"]')) {
         const alert = document.createElement('p');
         alert.setAttribute('role', 'alert');
         alert.textContent = 'O caso não carregou. Atualize a página para tentar novamente.';
-        cases.prepend(alert);
+        section.prepend(alert);
       }
     }
   }
@@ -87,6 +130,7 @@ const answer = document.querySelector<HTMLSelectElement>('#valve-answer')!;
 const feedback = document.querySelector('#valve-feedback')!;
 document.querySelector('#valve-check')!.addEventListener('submit', event => {
   event.preventDefault();
+  if (answer.value === 'seat') completeStep('valvulas');
   feedback.textContent = answer.value === 'seat'
     ? 'Correto. A sede faz contato com a esfera e veda a passagem interna.'
     : 'Tente novamente. No corte, procure a peça que fica entre o corpo e a esfera.';
